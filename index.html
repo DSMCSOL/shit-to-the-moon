@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050509">
 <title>SHIT TO THE MOON | $DSMC</title>
+
 <style>
 :root {
   --lime: #baff00;
-  --silver: #e4e4e4;
-  --black: #050509;
+  --silver: #e5e5e5;
 }
 
 * {
@@ -19,7 +19,7 @@
 
 body {
   margin: 0;
-  background: var(--black) url('/space.png') center/cover fixed;
+  background: #050509 url('/space.png') center/cover fixed;
   color: white;
   font-family: 'Courier New', monospace;
   overflow-x: hidden;
@@ -32,7 +32,7 @@ body::after {
   background: repeating-linear-gradient(
     transparent 0px,
     transparent 3px,
-    rgba(0,0,0,.17) 4px
+    rgba(0,0,0,.16) 4px
   );
   pointer-events: none;
   z-index: 100;
@@ -40,284 +40,372 @@ body::after {
 
 header {
   text-align: center;
-  padding: 18px 10px;
+  padding: 14px 8px 10px;
 }
 
 h1 {
+  margin: 0;
   font-family: Impact, 'Arial Black', sans-serif;
   font-style: italic;
-  font-size: clamp(36px, 6vw, 90px);
+  font-size: clamp(32px, 6vw, 76px);
+  letter-spacing: -1px;
   line-height: 1;
-  margin: 0;
   color: var(--silver);
-  text-shadow: 3px 3px 0 #333;
+  text-shadow: 3px 3px #333;
 }
 
 h1 span {
   color: var(--lime);
-  text-shadow: 0 0 20px #baff0055;
+  text-shadow: 0 0 18px #baff0066;
 }
 
 .subtitle {
-  font-size: clamp(10px, 1.2vw, 15px);
-  margin-top: 12px;
+  margin-top: 9px;
+  font-size: 10px;
   font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 260px minmax(0,1fr) 260px;
-  gap: 16px;
-  padding: 12px 20px;
-  max-width: 1600px;
+main {
+  max-width: 1100px;
   margin: auto;
-  align-items: start;
+  padding: 0 10px;
 }
 
-.panel {
-  background: rgba(0,0,0,.85);
-  border: 2px solid var(--lime);
-  box-shadow: 0 0 14px #baff0040;
-  padding: 15px;
-  border-radius: 5px;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 5px;
 }
 
 .stat {
-  padding: 13px 0;
-  border-bottom: 1px solid #555;
-}
-
-.stat:last-child {
-  border-bottom: 0;
+  background: #000d;
+  border: 1px solid #baff0088;
+  border-radius: 4px;
+  padding: 9px 4px;
+  text-align: center;
+  min-width: 0;
 }
 
 .label {
-  font-size: 12px;
+  font-size: 9px;
   font-weight: bold;
+  color: #ccc;
 }
 
 .value {
-  color: var(--lime);
-  font-size: clamp(19px, 2.3vw, 30px);
+  font-size: clamp(12px, 2.7vw, 26px);
   font-weight: bold;
-  margin-top: 5px;
+  color: var(--lime);
+  margin-top: 6px;
   overflow-wrap: anywhere;
 }
 
 .progress {
-  height: 20px;
-  border: 1px solid white;
-  margin-top: 10px;
-  background: #161616;
+  position: relative;
+  height: 17px;
+  border: 1px solid var(--lime);
+  background: #101500;
+  margin: 8px 0;
   overflow: hidden;
 }
 
 #progressFill {
-  width: 0%;
   height: 100%;
+  width: 0%;
   background: var(--lime);
-  box-shadow: 0 0 15px var(--lime);
   transition: width .5s;
+}
+
+#progressText {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 15px;
+  color: white;
+  text-shadow: 1px 1px 2px black;
 }
 
 .scene {
   position: relative;
-  height: 480px;
+  height: clamp(290px, 48vh, 570px);
   overflow: hidden;
+  isolation: isolate;
   background: url('/space.png') center/cover;
+  border: 1px solid #baff0088;
   border-radius: 5px;
 }
 
 .earth {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  inset: 0;
 }
 
 .moon {
   position: absolute;
-  width: 22%;
-  top: 4%;
-  right: 8%;
+  width: 25%;
+  max-width: 180px;
+  top: 3%;
+  right: 5%;
   mix-blend-mode: screen;
 }
 
 .dog {
   position: absolute;
-  width: 30%;
+  width: 35%;
+  max-width: 240px;
   bottom: 0;
   left: 0;
-  mask-image: radial-gradient(
-    ellipse at 45% 55%,
-    black 45%,
-    transparent 78%
-  );
+  z-index: 4;
+  transform-origin: bottom center;
   -webkit-mask-image: radial-gradient(
-    ellipse at 45% 55%,
-    black 45%,
-    transparent 78%
+    ellipse at 47% 55%,
+    black 48%,
+    transparent 76%
   );
+  mask-image: radial-gradient(
+    ellipse at 47% 55%,
+    black 48%,
+    transparent 76%
+  );
+}
+
+.dog.react {
+  animation: dogReact .55s ease;
+}
+
+@keyframes dogReact {
+  25% {
+    transform: translateY(5px) scaleY(.90);
+  }
+  55% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  100% {
+    transform: none;
+  }
 }
 
 #tower {
   position: absolute;
-  bottom: 18%;
-  left: 48%;
-  width: 0;
-  height: 0;
-  transform-origin: bottom center;
-  transform: rotate(24deg);
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
 }
 
 .turd {
   position: absolute;
   object-fit: fill;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 2px #0008);
+  -webkit-mask-image: radial-gradient(
+    ellipse,
+    black 55%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    ellipse,
+    black 55%,
+    transparent 76%
+  );
+}
+
+.falling {
+  animation: land .55s cubic-bezier(.3,.7,.5,1);
+}
+
+@keyframes land {
+  0% {
+    transform: translate(-50%, -230%) scale(.8);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -45%) scale(1.12,.85);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 .live {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 6px 9px;
-  background: #000b;
-  border: 1px solid white;
-  font-size: 12px;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  padding: 5px 7px;
+  background: #000c;
+  border: 1px solid #aaa;
+  font-size: 10px;
   font-weight: bold;
 }
 
 .dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
   background: red;
-  animation: blink 1.2s infinite;
+  border-radius: 50%;
+  animation: blink 1s infinite;
 }
 
 @keyframes blink {
   50% { opacity: .3; }
 }
 
-h2 {
+#altitude {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 6;
   color: var(--lime);
-  margin: 0 0 14px;
-  font-size: 21px;
-  text-align: center;
-}
-
-.milestone {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  border-bottom: 1px solid #444;
-  font-size: 11px;
-}
-
-.milestone span:last-child {
-  margin-left: auto;
-  white-space: nowrap;
-}
-
-.check {
-  border: 1px solid white;
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  text-align: center;
-}
-
-.reached .check {
-  background: var(--lime);
-  border-color: var(--lime);
-  color: black;
+  font-size: 10px;
   font-weight: bold;
-}
-
-.reached {
-  color: var(--lime);
-}
-
-.controls {
-  text-align: center;
-  padding: 10px 0;
-}
-
-#add {
-  width: 100%;
-  border: 3px solid var(--lime);
-  background: linear-gradient(#253800,#080e00);
-  color: var(--lime);
-  font-family: Impact, 'Arial Black', sans-serif;
-  font-style: italic;
-  font-size: clamp(30px,5vw,55px);
-  padding: 16px;
-  border-radius: 8px;
-  box-shadow: 0 0 20px #baff0070;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: transform .12s;
-}
-
-#add:active {
-  transform: scale(.97);
-}
-
-#add:disabled {
-  opacity: .65;
-  cursor: default;
-}
-
-#message {
-  color: var(--lime);
-  min-height: 24px;
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: bold;
+  background: #000b;
+  padding: 5px;
 }
 
 #celebration {
   position: absolute;
-  top: 35%;
-  left: 5%;
-  width: 90%;
+  top: 30%;
+  left: 3%;
+  width: 94%;
+  z-index: 8;
   text-align: center;
-  font-family: Impact, sans-serif;
-  font-size: clamp(26px,5vw,50px);
   color: var(--lime);
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-style: italic;
+  font-size: clamp(26px, 6vw, 55px);
   text-shadow: 3px 3px 0 black;
   opacity: 0;
   pointer-events: none;
-  z-index: 5;
 }
 
 #celebration.show {
-  animation: celebrate 2.5s ease;
+  animation: celebrate 2s ease;
 }
 
 @keyframes celebrate {
-  0%,100% { opacity: 0; transform: scale(.7); }
-  15%,80% { opacity: 1; transform: scale(1); }
+  0%,100% {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  15%,75% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.shake {
+.scene.shake {
   animation: shake .3s;
 }
 
 @keyframes shake {
-  25% { transform: translate(3px,-3px); }
-  50% { transform: translate(-3px,3px); }
-  75% { transform: translate(2px,2px); }
+  25% { transform: translate(3px,-2px); }
+  50% { transform: translate(-3px,2px); }
+  75% { transform: translate(2px,1px); }
+}
+
+.controls {
+  padding: 10px 0 6px;
+  text-align: center;
+}
+
+#add {
+  width: 100%;
+  min-height: 62px;
+  border: 2px solid var(--lime);
+  border-radius: 6px;
+  background: linear-gradient(#344c00,#101800);
+  color: var(--lime);
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-style: italic;
+  font-size: clamp(32px, 6vw, 48px);
+  box-shadow: 0 0 15px #baff0055;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#add:active {
+  transform: scale(.98);
+}
+
+#add:disabled {
+  opacity: .65;
+}
+
+#message {
+  min-height: 20px;
+  margin-top: 8px;
+  color: var(--lime);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.mission {
+  margin-top: 6px;
+  background: #000c;
+  border: 1px solid #baff0088;
+  border-radius: 5px;
+  padding: 10px;
+}
+
+.mission h2 {
+  margin: 0 0 9px;
+  color: var(--lime);
+  font-size: 14px;
+  text-align: center;
+}
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 5px;
+}
+
+.milestone {
+  background: #ffffff08;
+  border: 1px solid #444;
+  border-radius: 3px;
+  text-align: center;
+  padding: 7px 2px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #aaa;
+}
+
+.milestone small {
+  display: block;
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.milestone.reached {
+  color: var(--lime);
+  border-color: var(--lime);
+  background: #baff0015;
+}
+
+#next {
+  color: var(--lime);
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 10px;
 }
 
 footer {
   text-align: center;
-  padding: 20px 10px;
-  font-size: 12px;
   color: #aaa;
+  font-size: 10px;
+  padding: 15px 5px;
 }
 
 footer a {
@@ -325,68 +413,65 @@ footer a {
   text-decoration: none;
 }
 
-@media(max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr 1fr;
-    padding: 8px 12px;
-    gap: 10px;
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
 
-  .center {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-
-  .scene {
-    height: 340px;
-  }
-
-  .panel {
-    padding: 10px;
+  .stat {
+    padding: 6px 3px;
   }
 
   .value {
-    font-size: 19px;
+    font-size: 18px;
+    margin-top: 3px;
   }
 
-  .milestone {
-    font-size: 9px;
-    gap: 5px;
+  .scene {
+    height: clamp(270px, 40vh, 400px);
   }
 
-  h2 {
-    font-size: 17px;
+  .moon {
+    width: 27%;
+  }
+
+  .dog {
+    width: 39%;
   }
 }
 
-@media(max-width: 400px) {
+@media (orientation: landscape) and (max-height: 550px) {
   .scene {
     height: 280px;
   }
 
-  .layout {
-    padding: 6px;
-    gap: 6px;
+  .stats {
+    grid-template-columns: repeat(4,minmax(0,1fr));
   }
+}
 
-  .panel {
-    padding: 8px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <h1>SHIT TO THE <span>MOON</span></h1>
   <div class="subtitle">
-    A GLOBAL MISSION TO BUILD THE BIGGEST PILE OF SHIT IN HISTORY
+    ONE GLOBAL MISSION. 238,855 MILES OF DOG SHIT.
   </div>
 </header>
 
-<main class="layout">
+<main>
 
-  <section class="panel">
+  <div class="stats">
+
     <div class="stat">
       <div class="label">TOTAL TURDS</div>
       <div class="value" id="total">0</div>
@@ -398,48 +483,55 @@ footer a {
     </div>
 
     <div class="stat">
-      <div class="label">DISTANCE TO MOON</div>
+      <div class="label">DISTANCE REMAINING</div>
       <div class="value" id="remaining">238,855 MI</div>
     </div>
 
     <div class="stat">
-      <div class="label">MISSION PROGRESS</div>
+      <div class="label">MISSION COMPLETE</div>
       <div class="value" id="percent">0%</div>
-      <div class="progress">
-        <div id="progressFill"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="center">
-    <div class="scene" id="scene">
-      <img class="earth" src="/earth.png" alt="">
-      <img class="moon" src="/moon.png" alt="Moon">
-      <div id="tower"></div>
-      <img class="dog" src="/dog.png" alt="Shiba Inu">
-
-      <div class="live">
-        <span class="dot"></span>
-        LIVE GLOBAL PILE CAM
-      </div>
-
-      <div id="celebration"></div>
     </div>
 
-    <div class="controls">
-      <button id="add" disabled>ADD SHIT</button>
-      <div id="message" role="status">
-        CONNECTING TO MISSION CONTROL...
-      </div>
-      <div class="label">
-        NO LOGIN. NO WALLET. JUST SHIT.
-      </div>
-    </div>
-  </section>
+  </div>
 
-  <section class="panel">
-    <h2>MILESTONES</h2>
-    <div id="milestones"></div>
+  <div class="progress">
+    <div id="progressFill"></div>
+    <div id="progressText">EARTH → MOON</div>
+  </div>
+
+  <div class="scene" id="scene">
+
+    <img class="earth" src="/earth.png" alt="">
+
+    <img class="moon" id="moon" src="/moon.png" alt="Moon">
+
+    <div id="tower"></div>
+
+    <img class="dog" id="dog" src="/dog.png" alt="Shiba Inu">
+
+    <div class="live">
+      <span class="dot"></span>
+      LIVE GLOBAL PILE CAM
+    </div>
+
+    <div id="altitude">ALTITUDE: 0 FT</div>
+
+    <div id="celebration"></div>
+
+  </div>
+
+  <div class="controls">
+    <button id="add" disabled>ADD SHIT</button>
+    <div id="message" role="status">CONNECTING...</div>
+    <div class="label">
+      NO LOGIN. NO WALLET. JUST SHIT.
+    </div>
+  </div>
+
+  <section class="mission">
+    <h2>MISSION MILESTONES</h2>
+    <div class="milestones" id="milestones"></div>
+    <div id="next"></div>
   </section>
 
 </main>
@@ -447,15 +539,11 @@ footer a {
 <footer>
   DOG SHIT MOON COIN — $DSMC
   <br><br>
-  <a href="https://dogshitmooncoin.com/">
-    WEBSITE
-  </a>
+  <a href="https://dogshitmooncoin.com/">WEBSITE</a>
   &nbsp;|&nbsp;
-  <a href="https://t.me/DogShitMoonCoin">
-    TELEGRAM
-  </a>
+  <a href="https://t.me/DogShitMoonCoin">TELEGRAM</a>
   &nbsp;|&nbsp;
-  <a href="/share">SHARE</a>
+  <a id="share" href="/share">SHARE ON X</a>
 </footer>
 
 <script>
@@ -474,92 +562,137 @@ const milestones = [
 ];
 
 const $ = id => document.getElementById(id);
+
 const fmt = n => Math.round(n).toLocaleString("en-US");
+
+const decimal = n => n.toLocaleString("en-US", {
+  maximumFractionDigits: 2
+});
 
 let current = null;
 let busy = false;
+let refreshing = false;
 let lockedUntil = 0;
 let audio = null;
 
-function drawTower(total, progress) {
+const preload = new Image();
+preload.src = "/shit.png";
+
+function heightText(feet) {
+  return feet < 5280
+    ? fmt(feet) + " FT"
+    : decimal(feet / 5280) + " MI";
+}
+
+function drawTower(total, progress, animate = false) {
   const tower = $("tower");
   tower.replaceChildren();
 
   if (total <= 0) return;
 
   const scene = $("scene");
-  const h = scene.clientHeight;
   const w = scene.clientWidth;
+  const h = scene.clientHeight;
 
-  const growth = Math.min(
+  const moon = $("moon");
+
+  const startX = w * .47;
+  const startY = h * .88;
+
+  const targetX =
+    moon.offsetLeft + moon.offsetWidth * .5;
+
+  const targetY =
+    moon.offsetTop + moon.offsetHeight * .85;
+
+  const p = Math.max(0, Math.min(1, progress / 100));
+
+  const visual = Math.min(
     1,
-    Math.max(.025, Math.pow(progress / 100, .22))
+    .13 + .87 * Math.pow(p, .28)
   );
 
-  const height = Math.max(18, h * .76 * growth);
   const layers = Math.min(
-    35,
-    Math.max(1, Math.ceil(growth * 35))
+    total,
+    40,
+    Math.max(1, Math.ceil(visual * 40))
   );
 
-  const baseWidth = Math.max(
-    25,
-    Math.min(w * .45, height * .7)
+  const baseWidth = Math.min(
+    w * .39,
+    Math.max(68, w * (.24 + visual * .15))
   );
+
+  const tipX =
+    startX + (targetX - startX) * visual;
+
+  const tipY =
+    startY + (targetY - startY) * visual;
 
   for (let i = 0; i < layers; i++) {
-    const fraction = i / layers;
-    const width = baseWidth * (1 - fraction * .9);
+    const t = layers === 1
+      ? 0
+      : i / (layers - 1);
+
+    const x = startX + (tipX - startX) * t;
+    const y = startY + (tipY - startY) * t;
+
+    const width = baseWidth * (1 - .78 * t);
+
+    const height = Math.max(
+      14,
+      width * .54
+    );
+
     const img = document.createElement("img");
 
     img.src = "/shit.png";
     img.alt = "";
     img.className = "turd";
+
+    img.style.left = x + "px";
+    img.style.top = y + "px";
     img.style.width = width + "px";
-    img.style.height = Math.max(
-      height / layers * 1.8,
-      width * .35
-    ) + "px";
+    img.style.height = height + "px";
+    img.style.zIndex = i + 1;
 
-    img.style.bottom =
-      (i * height / layers) + "px";
+    if (animate && i === layers - 1) {
+      img.classList.add("falling");
+    }
 
-    img.style.zIndex = i;
     tower.appendChild(img);
   }
 }
 
-function render(data) {
-  if (current &&
-      data.total_turds < current.total_turds) {
-    return;
-  }
+function render(data, animate = false) {
+  if (
+    current &&
+    data.total_turds < current.total_turds
+  ) return;
+
+  const changed = !current ||
+    current.total_turds !== data.total_turds;
 
   current = data;
 
   $("total").textContent = fmt(data.total_turds);
 
   $("height").textContent =
-    data.height_feet < 5280
-    ? fmt(data.height_feet) + " FT"
-    : data.height_miles.toLocaleString(
-        "en-US",
-        {maximumFractionDigits: 2}
-      ) + " MI";
+    heightText(data.height_feet);
 
   $("remaining").textContent =
-    data.remaining_miles.toLocaleString(
-      "en-US",
-      {maximumFractionDigits: 2}
-    ) + " MI";
+    decimal(data.remaining_miles) + " MI";
 
   $("percent").textContent =
-    data.progress.toFixed(6)
+    data.progress.toFixed(5)
       .replace(/0+$/, "")
       .replace(/\.$/, "") + "%";
 
   $("progressFill").style.width =
     data.progress + "%";
+
+  $("altitude").textContent =
+    "ALTITUDE: " + heightText(data.height_feet);
 
   $("milestones").innerHTML =
     milestones.map(([name, feet, display]) => {
@@ -567,17 +700,33 @@ function render(data) {
 
       return `
         <div class="milestone ${reached ? "reached" : ""}">
-          <span class="check">${reached ? "✓" : ""}</span>
-          <span>${name}</span>
-          <span>${display}</span>
+          ${reached ? "✓ " : ""}${name}
+          <small>${display}</small>
         </div>
       `;
     }).join("");
 
-  drawTower(data.total_turds, data.progress);
+  const next = milestones.find(
+    m => data.height_feet < m[1]
+  );
+
+  $("next").textContent = next
+    ? "NEXT: " + next[0] + " — " +
+      heightText(next[1] - data.height_feet) +
+      " TO GO"
+    : "MISSION COMPLETE";
+
+  if (changed || animate) {
+    drawTower(
+      data.total_turds,
+      data.progress,
+      animate
+    );
+  }
 
   if (data.complete) {
-    $("message").textContent = "MISSION COMPLETE!";
+    $("message").textContent =
+      "WE SHIT TO THE MOON!";
   }
 
   updateButton();
@@ -587,7 +736,9 @@ function updateButton() {
   const remaining = lockedUntil - Date.now();
 
   $("add").disabled =
-    !current || busy || remaining > 0 ||
+    !current ||
+    busy ||
+    remaining > 0 ||
     current.complete;
 
   $("add").textContent =
@@ -600,10 +751,23 @@ function updateButton() {
 
 function celebrate(text) {
   const el = $("celebration");
+
   el.textContent = text;
   el.classList.remove("show");
+
   void el.offsetWidth;
+
   el.classList.add("show");
+}
+
+function react() {
+  $("dog").classList.remove("react");
+  $("scene").classList.remove("shake");
+
+  void $("scene").offsetWidth;
+
+  $("dog").classList.add("react");
+  $("scene").classList.add("shake");
 }
 
 function playSound() {
@@ -615,25 +779,32 @@ function playSound() {
     const now = audio.currentTime;
 
     osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(95, now);
+
+    osc.frequency.setValueAtTime(110, now);
+
     osc.frequency.exponentialRampToValueAtTime(
-      30, now + .35
+      32, now + .32
     );
 
-    gain.gain.setValueAtTime(.12, now);
+    gain.gain.setValueAtTime(.14, now);
+
     gain.gain.exponentialRampToValueAtTime(
       .001, now + .4
     );
 
     osc.connect(gain);
     gain.connect(audio.destination);
+
     osc.start(now);
     osc.stop(now + .4);
+
   } catch {}
 }
 
 async function refresh() {
-  if (busy) return;
+  if (busy || refreshing || document.hidden) return;
+
+  refreshing = true;
 
   try {
     const response = await fetch("/api/status", {
@@ -643,28 +814,40 @@ async function refresh() {
     if (!response.ok) throw new Error();
 
     const data = await response.json();
+
     const first = !current;
 
-    render(data);
+    const increased = current &&
+      data.total_turds > current.total_turds;
+
+    render(data, !!increased);
 
     if (first && !data.complete) {
       $("message").textContent =
         "READY TO ADD SHIT";
     }
+
   } catch {
     $("message").textContent =
       "MISSION CONTROL OFFLINE — RETRYING";
+
+  } finally {
+    refreshing = false;
   }
 }
 
 $("add").addEventListener("click", async () => {
-  if (busy || !current ||
-      current.complete ||
-      Date.now() < lockedUntil) return;
+
+  if (
+    busy ||
+    !current ||
+    current.complete ||
+    Date.now() < lockedUntil
+  ) return;
 
   try {
     const Audio = window.AudioContext ||
-                  window.webkitAudioContext;
+      window.webkitAudioContext;
 
     if (Audio) {
       audio ||= new Audio();
@@ -673,6 +856,7 @@ $("add").addEventListener("click", async () => {
   } catch {}
 
   busy = true;
+
   updateButton();
 
   try {
@@ -687,51 +871,87 @@ $("add").addEventListener("click", async () => {
 
     if (data.error) throw new Error(data.error);
 
-    render(data);
+    if (!response.ok && response.status !== 429) {
+      throw new Error();
+    }
 
     lockedUntil = Date.now() +
       (data.cooldown_ms || 3000);
 
-    if (data.accepted) {
-      playSound();
+    render(data, data.accepted);
 
-      $("scene").classList.remove("shake");
-      void $("scene").offsetWidth;
-      $("scene").classList.add("shake");
+    if (data.accepted) {
+
+      playSound();
+      react();
 
       $("message").textContent =
         "+1 TURD — 1,000 FT CLOSER!";
 
       const unlocked = milestones.filter(
         m => previousHeight < m[1] &&
-             data.height_feet >= m[1]
-      );
-
-      celebrate(
-        unlocked.length
-          ? unlocked[unlocked.length - 1][0] + " REACHED!"
-          : "+1 TURD"
+          data.height_feet >= m[1]
       );
 
       if (data.complete) {
+
         celebrate("WE SHIT TO THE MOON!");
+
+        $("message").textContent =
+          "MISSION COMPLETE!";
+
+      } else {
+
+        celebrate(
+          unlocked.length
+            ? unlocked[unlocked.length - 1][0] +
+              " REACHED!"
+            : "+1 TURD"
+        );
       }
+
     } else {
       $("message").textContent = data.message;
     }
+
   } catch {
     $("message").textContent =
       "CONNECTION ERROR — TRY AGAIN";
+
   } finally {
     busy = false;
     updateButton();
   }
 });
 
+$("share").href =
+  "https://twitter.com/intent/tweet?text=" +
+  encodeURIComponent(
+    "We're building a pile of dog shit all the way to the moon. Add your shit. $DSMC"
+  ) +
+  "&url=" +
+  encodeURIComponent(location.origin + "/share");
+
 window.addEventListener("resize", () => {
   if (current) {
-    drawTower(current.total_turds, current.progress);
+    drawTower(
+      current.total_turds,
+      current.progress
+    );
   }
+});
+
+$("moon").addEventListener("load", () => {
+  if (current) {
+    drawTower(
+      current.total_turds,
+      current.progress
+    );
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refresh();
 });
 
 setInterval(updateButton, 200);
@@ -742,3 +962,4 @@ refresh();
 
 </body>
 </html>
+
