@@ -1,6 +1,7 @@
+
 const GOAL = 238855 * 5280;
 const FEET_PER_TAP = 1000;
-const COOLDOWN = 3000;
+const COOLDOWN = 1000;
 
 function json(data, status = 200) {
   return Response.json(data, {
