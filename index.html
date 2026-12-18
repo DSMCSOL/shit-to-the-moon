@@ -3,473 +3,292 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050509">
 <title>SHIT TO THE MOON | $DSMC</title>
 <style>
-:root {
-  --lime: #baff00;
-  --silver: #e5e5e5;
+:root{
+  --lime:#baff00;
+  --silver:#e5e5e5;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#050509 url('/space.png') center/cover fixed;
+  color:white;
+  font-family:'Courier New',monospace;
+  overflow-x:hidden;
 }
-
-body {
-  margin: 0;
-  background: #050509 url('/space.png') center/cover fixed;
-  color: white;
-  font-family: 'Courier New', monospace;
-  overflow-x: hidden;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:repeating-linear-gradient(
     transparent 0px,
     transparent 3px,
-    rgba(0,0,0,.16) 4px
+    #0003 4px
   );
-  pointer-events: none;
-  z-index: 100;
+  pointer-events:none;
+  z-index:100;
 }
-
-header {
-  text-align: center;
-  padding: 14px 8px 10px;
+header{
+  text-align:center;
+  padding:14px 8px 10px;
 }
-
-h1 {
-  margin: 0;
-  font-family: Impact, 'Arial Black', sans-serif;
-  font-style: italic;
-  font-size: clamp(32px,6vw,76px);
-  letter-spacing: -1px;
-  line-height: 1;
-  color: var(--silver);
-  text-shadow: 3px 3px #333;
+h1{
+  margin:0;
+  font-family:Impact,'Arial Black',sans-serif;
+  font-style:italic;
+  font-size:clamp(32px,6vw,76px);
+  line-height:1;
+  color:var(--silver);
+  text-shadow:3px 3px #333;
 }
-
-h1 span {
-  color: var(--lime);
-  text-shadow: 0 0 18px #baff0066;
+h1 span{
+  color:var(--lime);
+  text-shadow:0 0 18px #baff0066;
 }
-
-.subtitle {
-  margin-top: 9px;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 1px;
+.subtitle{
+  margin-top:9px;
+  font-size:10px;
+  font-weight:bold;
 }
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 10px;
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:0 10px;
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 5px;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:5px;
 }
-
-.stat {
-  background: #000d;
-  border: 1px solid #baff0088;
-  border-radius: 4px;
-  padding: 9px 4px;
-  text-align: center;
-  min-width: 0;
+.stat{
+  background:#000d;
+  border:1px solid #baff0088;
+  border-radius:4px;
+  padding:8px 4px;
+  text-align:center;
+  min-width:0;
 }
-
-.label {
-  font-size: 9px;
-  font-weight: bold;
-  color: #ccc;
+.label{
+  font-size:9px;
+  font-weight:bold;
+  color:#ccc;
 }
-
-.value {
-  font-size: clamp(12px,2.7vw,26px);
-  font-weight: bold;
-  color: var(--lime);
-  margin-top: 6px;
-  overflow-wrap: anywhere;
+.value{
+  font-size:clamp(13px,2.7vw,26px);
+  font-weight:bold;
+  color:var(--lime);
+  margin-top:5px;
+  overflow-wrap:anywhere;
 }
-
-.progress {
-  position: relative;
-  height: 17px;
-  border: 1px solid var(--lime);
-  background: #101500;
-  margin: 8px 0;
-  overflow: hidden;
+.progress{
+  position:relative;
+  height:17px;
+  border:1px solid var(--lime);
+  background:#101500;
+  margin:8px 0;
+  overflow:hidden;
 }
-
-#progressFill {
-  height: 100%;
-  width: 0%;
-  background: var(--lime);
-  transition: width .5s;
+#progressFill{
+  height:100%;
+  width:0;
+  background:var(--lime);
+  transition:width .5s;
 }
-
-#progressText {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  font-size: 10px;
-  font-weight: bold;
-  line-height: 15px;
-  color: white;
-  text-shadow: 1px 1px 2px black;
+#progressText{
+  position:absolute;
+  inset:0;
+  text-align:center;
+  font-size:10px;
+  font-weight:bold;
+  line-height:15px;
+  text-shadow:1px 1px 3px black;
 }
-
-.scene {
-  position: relative;
-  height: clamp(290px,48vh,570px);
-  overflow: hidden;
-  isolation: isolate;
-  background: url('/space.png') center/cover;
-  border: 1px solid #baff0088;
-  border-radius: 5px;
+.scene{
+  position:relative;
+  height:clamp(300px,45vh,570px);
+  overflow:hidden;
+  isolation:isolate;
+  background:#030309;
+  border:1px solid #baff0088;
+  border-radius:5px;
 }
-
-.earth {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+#camera{
+  width:100%;
+  height:100%;
+  display:block;
 }
-
-.moon {
-  position: absolute;
-  width: 25%;
-  max-width: 180px;
-  top: 3%;
-  right: 5%;
-  mix-blend-mode: screen;
+.live{
+  position:absolute;
+  top:10px;
+  left:10px;
+  padding:5px 7px;
+  background:#000c;
+  border:1px solid #aaa;
+  font-size:10px;
+  font-weight:bold;
 }
-
-.dog {
-  position: absolute;
-  width: 35%;
-  max-width: 240px;
-  bottom: 0;
-  left: 0;
-  z-index: 4;
-  transform-origin: bottom center;
-  -webkit-mask-image: radial-gradient(
-    ellipse at 47% 55%,
-    black 48%,
-    transparent 76%
-  );
-  mask-image: radial-gradient(
-    ellipse at 47% 55%,
-    black 48%,
-    transparent 76%
-  );
+.dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background:red;
+  border-radius:50%;
+  animation:blink 1s infinite;
 }
-
-.dog.react {
-  animation: dogReact .55s ease;
+@keyframes blink{
+  50%{opacity:.3}
 }
-
-@keyframes dogReact {
-  25% {
-    transform: translateY(6px) scaleY(.86);
+#stage{
+  position:absolute;
+  top:39px;
+  left:10px;
+  color:var(--lime);
+  background:#000b;
+  padding:5px;
+  font-size:10px;
+  font-weight:bold;
+}
+#altitude{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  color:var(--lime);
+  font-size:10px;
+  font-weight:bold;
+  background:#000c;
+  padding:5px;
+}
+#celebration{
+  position:absolute;
+  top:15%;
+  left:3%;
+  width:94%;
+  text-align:center;
+  color:var(--lime);
+  font-family:Impact,'Arial Black',sans-serif;
+  font-style:italic;
+  font-size:clamp(26px,6vw,55px);
+  text-shadow:3px 3px black;
+  opacity:0;
+  pointer-events:none;
+}
+#celebration.show{
+  animation:celebrate .9s ease;
+}
+#celebration.long{
+  animation:celebrate 2.5s ease;
+}
+@keyframes celebrate{
+  0%,100%{opacity:0;transform:scale(.8)}
+  15%,75%{opacity:1;transform:scale(1)}
+}
+.controls{
+  padding:10px 0 6px;
+  text-align:center;
+}
+#add{
+  width:100%;
+  min-height:62px;
+  border:2px solid var(--lime);
+  border-radius:6px;
+  background:linear-gradient(#344c00,#101800);
+  color:var(--lime);
+  font-family:Impact,'Arial Black',sans-serif;
+  font-style:italic;
+  font-size:clamp(32px,6vw,48px);
+  box-shadow:0 0 15px #baff0055;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+#add:active{transform:scale(.98)}
+#add:disabled{opacity:.65}
+#message{
+  min-height:20px;
+  margin-top:8px;
+  color:var(--lime);
+  font-size:12px;
+  font-weight:bold;
+}
+.mission{
+  margin-top:6px;
+  background:#000c;
+  border:1px solid #baff0088;
+  border-radius:5px;
+  padding:10px;
+}
+.mission h2{
+  margin:0 0 9px;
+  color:var(--lime);
+  font-size:14px;
+  text-align:center;
+}
+.milestones{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+}
+.milestone{
+  background:#ffffff08;
+  border:1px solid #444;
+  border-radius:3px;
+  text-align:center;
+  padding:7px 2px;
+  font-size:10px;
+  font-weight:bold;
+  color:#aaa;
+}
+.milestone small{
+  display:block;
+  font-size:9px;
+  margin-top:4px;
+}
+.milestone.reached{
+  color:var(--lime);
+  border-color:var(--lime);
+  background:#baff0015;
+}
+#next{
+  color:var(--lime);
+  text-align:center;
+  font-size:11px;
+  font-weight:bold;
+  margin-top:10px;
+}
+footer{
+  text-align:center;
+  color:#aaa;
+  font-size:10px;
+  padding:15px 5px;
+}
+footer a{
+  color:var(--lime);
+  text-decoration:none;
+}
+@media(max-width:600px){
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  55% {
-    transform: translateY(-5px) rotate(-3deg);
-  }
-  100% {
-    transform: none;
-  }
+  .stat{padding:6px 3px}
+  .value{font-size:18px;margin-top:3px}
+  .scene{height:clamp(290px,40vh,420px)}
 }
-
-#tower {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.turd {
-  position: absolute;
-  object-fit: fill;
-  transform: translate(-50%,-50%);
-  filter: drop-shadow(0 3px 2px #0008);
-  -webkit-mask-image: radial-gradient(
-    ellipse,
-    black 65%,
-    transparent 82%
-  );
-  mask-image: radial-gradient(
-    ellipse,
-    black 65%,
-    transparent 82%
-  );
-}
-
-.flyingTurd {
-  position: absolute;
-  z-index: 9;
-  pointer-events: none;
-  object-fit: fill;
-  filter: drop-shadow(0 3px 3px black);
-  -webkit-mask-image: radial-gradient(
-    ellipse,
-    black 65%,
-    transparent 82%
-  );
-  mask-image: radial-gradient(
-    ellipse,
-    black 65%,
-    transparent 82%
-  );
-}
-
-.towerPulse {
-  animation: towerPulse .35s ease;
-  transform-origin: 47% 88%;
-}
-
-@keyframes towerPulse {
-  40% { transform: scaleY(1.045); }
-  100% { transform: scaleY(1); }
-}
-
-.live {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 6;
-  padding: 5px 7px;
-  background: #000c;
-  border: 1px solid #aaa;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: red;
-  border-radius: 50%;
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  50% { opacity: .3; }
-}
-
-#altitude {
-  position: absolute;
-  right: 8px;
-  bottom: 8px;
-  z-index: 6;
-  color: var(--lime);
-  font-size: 10px;
-  font-weight: bold;
-  background: #000b;
-  padding: 5px;
-}
-
-#celebration {
-  position: absolute;
-  top: 28%;
-  left: 3%;
-  width: 94%;
-  z-index: 10;
-  text-align: center;
-  color: var(--lime);
-  font-family: Impact, 'Arial Black', sans-serif;
-  font-style: italic;
-  font-size: clamp(25px,6vw,55px);
-  text-shadow: 3px 3px 0 black;
-  opacity: 0;
-  pointer-events: none;
-}
-
-#celebration.show {
-  animation: celebrate .9s ease;
-}
-
-#celebration.milestoneShow {
-  animation: celebrate 2.5s ease;
-}
-
-@keyframes celebrate {
-  0%,100% {
-    opacity: 0;
-    transform: scale(.8);
-  }
-  15%,75% {
-    opacity: 1;
-    transform: scale(1);
+@media(orientation:landscape) and (max-height:550px){
+  .scene{height:280px}
+  .stats{
+    grid-template-columns:repeat(4,minmax(0,1fr));
   }
 }
-
-.scene.shake {
-  animation: shake .25s;
-}
-
-@keyframes shake {
-  25% { transform: translate(3px,-2px); }
-  50% { transform: translate(-3px,2px); }
-  75% { transform: translate(2px,1px); }
-}
-
-.controls {
-  padding: 10px 0 6px;
-  text-align: center;
-}
-
-#add {
-  width: 100%;
-  min-height: 62px;
-  border: 2px solid var(--lime);
-  border-radius: 6px;
-  background: linear-gradient(#344c00,#101800);
-  color: var(--lime);
-  font-family: Impact, 'Arial Black', sans-serif;
-  font-style: italic;
-  font-size: clamp(32px,6vw,48px);
-  box-shadow: 0 0 15px #baff0055;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-#add:active {
-  transform: scale(.98);
-}
-
-#add:disabled {
-  opacity: .65;
-}
-
-#message {
-  min-height: 20px;
-  margin-top: 8px;
-  color: var(--lime);
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.mission {
-  margin-top: 6px;
-  background: #000c;
-  border: 1px solid #baff0088;
-  border-radius: 5px;
-  padding: 10px;
-}
-
-.mission h2 {
-  margin: 0 0 9px;
-  color: var(--lime);
-  font-size: 14px;
-  text-align: center;
-}
-
-.milestones {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 5px;
-}
-
-.milestone {
-  background: #ffffff08;
-  border: 1px solid #444;
-  border-radius: 3px;
-  text-align: center;
-  padding: 7px 2px;
-  font-size: 10px;
-  font-weight: bold;
-  color: #aaa;
-}
-
-.milestone small {
-  display: block;
-  font-size: 9px;
-  margin-top: 4px;
-}
-
-.milestone.reached {
-  color: var(--lime);
-  border-color: var(--lime);
-  background: #baff0015;
-}
-
-#next {
-  color: var(--lime);
-  text-align: center;
-  font-size: 11px;
-  font-weight: bold;
-  margin-top: 10px;
-}
-
-footer {
-  text-align: center;
-  color: #aaa;
-  font-size: 10px;
-  padding: 15px 5px;
-}
-
-footer a {
-  color: var(--lime);
-  text-decoration: none;
-}
-
-@media(max-width:600px) {
-  .stats {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .stat {
-    padding: 6px 3px;
-  }
-
-  .value {
-    font-size: 18px;
-    margin-top: 3px;
-  }
-
-  .scene {
-    height: clamp(270px,40vh,400px);
-  }
-
-  .moon {
-    width: 27%;
-  }
-
-  .dog {
-    width: 39%;
-  }
-}
-
-@media(orientation:landscape) and (max-height:550px) {
-  .scene {
-    height: 280px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(4,minmax(0,1fr));
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+@media(prefers-reduced-motion:reduce){
+  *,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -480,29 +299,23 @@ footer a {
 </header>
 
 <main>
-
   <div class="stats">
-
     <div class="stat">
       <div class="label">TOTAL TURDS</div>
       <div class="value" id="total">0</div>
     </div>
-
     <div class="stat">
       <div class="label">PILE HEIGHT</div>
       <div class="value" id="height">0 FT</div>
     </div>
-
     <div class="stat">
       <div class="label">DISTANCE REMAINING</div>
       <div class="value" id="remaining">238,855 MI</div>
     </div>
-
     <div class="stat">
       <div class="label">MISSION PROGRESS</div>
       <div class="value" id="percent">0%</div>
     </div>
-
   </div>
 
   <div class="progress">
@@ -511,26 +324,14 @@ footer a {
   </div>
 
   <div class="scene" id="scene">
-
-    <img class="earth" src="/earth.png" alt="">
-
-    <img class="moon" id="moon"
-         src="/moon.png" alt="Moon">
-
-    <div id="tower"></div>
-
-    <img class="dog" id="dog"
-         src="/dog.png" alt="Shiba Inu">
-
+    <canvas id="camera" aria-label="Live growing dog shit tower"></canvas>
     <div class="live">
       <span class="dot"></span>
       LIVE GLOBAL PILE CAM
     </div>
-
+    <div id="stage">EARTH SURFACE</div>
     <div id="altitude">ALTITUDE: 0 FT</div>
-
     <div id="celebration"></div>
-
   </div>
 
   <div class="controls">
@@ -546,7 +347,6 @@ footer a {
     <div class="milestones" id="milestones"></div>
     <div id="next"></div>
   </section>
-
 </main>
 
 <footer>
@@ -560,299 +360,485 @@ footer a {
 </footer>
 
 <script>
-const GOAL = 238855 * 5280;
-const MAX_TURDS = Math.ceil(GOAL / 1000);
+const GOAL=238855*5280;
+const $=id=>document.getElementById(id);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const mix=(a,b,t)=>a+(b-a)*t;
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const decimal=n=>n.toLocaleString("en-US",{
+  maximumFractionDigits:2
+});
 
-const milestones = [
+const milestones=[
   ["BACKYARD",10,"10 FT"],
   ["HOUSE",30,"30 FT"],
   ["SKYSCRAPER",1500,"1,500 FT"],
   ["CLOUDS",10000,"10,000 FT"],
   ["AIRPLANES",35000,"35,000 FT"],
   ["STRATOSPHERE",160000,"160,000 FT"],
-  ["ISS",254 * 5280,"254 MI"],
-  ["HALFWAY",GOAL / 2,"119,428 MI"],
+  ["ISS",254*5280,"254 MI"],
+  ["HALFWAY",GOAL/2,"119,428 MI"],
   ["THE MOON",GOAL,"238,855 MI"]
 ];
 
-const $ = id => document.getElementById(id);
+let current=null;
+let busy=false;
+let refreshing=false;
+let lockedUntil=0;
+let audio=null;
 
-const fmt = n =>
-  Math.round(n).toLocaleString("en-US");
+let shown=0;
+let target=0;
+let flight=null;
+let impact=0;
+let lastFrame=0;
+let W=0;
+let H=0;
 
-const decimal = n =>
-  n.toLocaleString("en-US",{
-    maximumFractionDigits:2
-  });
+const canvas=$("camera");
+const ctx=canvas.getContext("2d");
+const reduced=matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
 
-let current = null;
-let busy = false;
-let refreshing = false;
-let lockedUntil = 0;
-let audio = null;
-let landingTimer = null;
-let flying = null;
+const assets={};
 
-const preload = new Image();
-preload.src = "/shit.png";
-
-function heightText(feet) {
-  return feet < 5280
-    ? fmt(feet) + " FT"
-    : decimal(feet / 5280) + " MI";
+for(const name of ["space","earth","moon","dog","shit"]){
+  const img=new Image();
+  img.src="/"+name+".png";
+  assets[name]=img;
 }
 
-function towerGeometry(total) {
+function ready(img){
+  return img&&img.complete&&img.naturalWidth>0;
+}
 
-  const scene = $("scene");
-  const moon = $("moon");
+function heightText(feet){
+  return feet<5280
+    ?fmt(feet)+" FT"
+    :decimal(feet/5280)+" MI";
+}
 
-  const w = scene.clientWidth;
-  const h = scene.clientHeight;
+function resize(){
+  const rect=canvas.getBoundingClientRect();
+  const dpr=Math.min(devicePixelRatio||1,2);
+  W=rect.width;
+  H=rect.height;
+  canvas.width=Math.round(W*dpr);
+  canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
 
-  const startX = w * .47;
-  const startY = h * .88;
+new ResizeObserver(resize).observe($("scene"));
+resize();
 
-  const targetX =
-    moon.offsetLeft + moon.offsetWidth * .5;
+function cover(img,x,y,w,h,alpha=1){
+  if(!ready(img)||alpha<=0)return;
 
-  const targetY =
-    moon.offsetTop + moon.offsetHeight * .85;
-
-  const ratio = Math.min(1,
-    Math.max(0,total / MAX_TURDS)
+  const scale=Math.max(
+    w/img.naturalWidth,
+    h/img.naturalHeight
   );
 
-  const earlyGrowth =
-    1 - Math.exp(-total / 85);
+  const dw=img.naturalWidth*scale;
+  const dh=img.naturalHeight*scale;
 
-  const longGrowth =
-    Math.pow(ratio,.42);
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  ctx.rect(x,y,w,h);
+  ctx.clip();
+  ctx.drawImage(
+    img,
+    x+(w-dw)/2,
+    y+(h-dh)/2,
+    dw,dh
+  );
+  ctx.restore();
+}
 
-  const visual = total <= 0 ? 0 :
-    Math.min(1,
-      .10 +
-      .33 * earlyGrowth +
-      .57 * longGrowth
+function masked(img,x,y,w,h,alpha=1){
+  if(!ready(img)||alpha<=0)return;
+
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.beginPath();
+  ctx.ellipse(
+    x+w/2,y+h/2,
+    w*.49,h*.49,
+    0,0,Math.PI*2
+  );
+  ctx.clip();
+  ctx.drawImage(img,x,y,w,h);
+  ctx.restore();
+}
+
+function getStage(feet){
+  if(feet>=GOAL)return "MOON LANDING";
+  if(feet>=GOAL*.9)return "FINAL APPROACH";
+  if(feet>=GOAL*.5)return "DEEP SPACE";
+  if(feet>=254*5280)return "BEYOND EARTH ORBIT";
+  if(feet>=328084)return "OUTER SPACE";
+  if(feet>=160000)return "UPPER ATMOSPHERE";
+  if(feet>=35000)return "STRATOSPHERE";
+  if(feet>=10000)return "ABOVE THE CLOUDS";
+  if(feet>=1500)return "SKYSCRAPER ALTITUDE";
+  return "EARTH SURFACE";
+}
+
+function cloud(x,y,size,alpha){
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle="#e0e7ee";
+  ctx.beginPath();
+  ctx.ellipse(x,y,size,size*.16,0,0,Math.PI*2);
+  ctx.ellipse(
+    x-size*.35,y-size*.1,
+    size*.42,size*.18,0,0,Math.PI*2
+  );
+  ctx.ellipse(
+    x+size*.2,y-size*.12,
+    size*.45,size*.22,0,0,Math.PI*2
+  );
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawBackground(feet){
+  const atmosphere=clamp(
+    Math.log1p(feet/10000)/
+    Math.log1p(328084/10000),0,1
+  );
+
+  ctx.fillStyle="#020309";
+  ctx.fillRect(0,0,W,H);
+  cover(assets.space,0,0,W,H);
+
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,"#183a68");
+  sky.addColorStop(.6,"#5685a8");
+  sky.addColorStop(1,"#a9c5d2");
+
+  ctx.save();
+  ctx.globalAlpha=1-atmosphere;
+  ctx.fillStyle=sky;
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+
+  const ground=1-clamp(feet/10000,0,1);
+
+  if(ground>0){
+    const offset=(1-ground)*H*.8;
+    cover(assets.earth,0,offset,W,H,ground);
+  }
+
+  const cloudAlpha=
+    clamp(feet/3000,0,1)*
+    (1-clamp((feet-35000)/125000,0,1));
+
+  if(cloudAlpha>0){
+    for(let i=0;i<5;i++){
+      const x=W*(.08+i*.24);
+      const y=H*(.78+(i%2)*.12);
+      cloud(x,y,W*.23,cloudAlpha*.65);
+    }
+  }
+
+  if(feet>160000){
+    const orbit=clamp(
+      Math.log1p(feet/160000)/
+      Math.log1p(GOAL/160000),0,1
     );
 
-  const tipX =
-    startX + (targetX-startX)*visual;
+    const earthSize=mix(W*1.8,W*.14,orbit);
 
-  const tipY =
-    startY + (targetY-startY)*visual;
+    masked(
+      assets.earth,
+      W*.5-earthSize/2,
+      H*.88+earthSize*.05,
+      earthSize,
+      earthSize,
+      1-orbit*.7
+    );
+  }
 
-  const baseWidth = Math.min(
-    w * .43,
-    Math.max(75,w * (.27 + visual*.16))
+  const approach=clamp(
+    (feet/GOAL-.85)/.15,0,1
   );
 
-  return {
-    startX,
-    startY,
-    tipX,
-    tipY,
-    baseWidth,
-    visual
+  if(approach>0){
+    const size=mix(W*.12,W*.95,approach);
+
+    masked(
+      assets.moon,
+      W*.52-size/2,
+      mix(-size*.75,-size*.5,approach),
+      size,size,
+      clamp(approach*8,0,1)
+    );
+  }
+}
+
+function geometry(total){
+  const width=clamp(W*.26,76,155);
+  const step=width*.34;
+  const tileHeight=width*.60;
+
+  const baseY=H*.89;
+  const worldTip=baseY-
+    Math.max(0,total-1)*step;
+
+  const cameraOffset=Math.max(
+    0,H*.38-worldTip
+  );
+
+  return{
+    x:W*.52,
+    width,
+    step,
+    tileHeight,
+    baseY,
+    cameraOffset,
+    tipY:worldTip+cameraOffset
   };
 }
 
-function drawTower(total) {
+function drawTurd(x,y,w,h,rotation=0){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(rotation);
 
-  const tower = $("tower");
+  ctx.shadowColor="#0009";
+  ctx.shadowBlur=4;
+  ctx.shadowOffsetY=3;
 
-  tower.replaceChildren();
+  if(ready(assets.shit)){
+    masked(assets.shit,-w/2,-h/2,w,h);
+  }else{
+    ctx.fillStyle="#694123";
+    ctx.beginPath();
+    ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);
+    ctx.fill();
+  }
 
-  if (total <= 0) return;
+  ctx.restore();
+}
 
-  const g = towerGeometry(total);
+function drawTower(total){
+  if(total<=0)return;
 
-  const layers = Math.min(
-    total,
-    60,
-    Math.max(
-      1,
-      Math.ceil(g.visual * 48)
+  const g=geometry(total);
+
+  const highest=Math.max(
+    0,Math.ceil(total)-1
+  );
+
+  const lowest=Math.max(
+    0,
+    Math.floor(
+      (g.baseY+g.cameraOffset-H-g.tileHeight)/
+      g.step
     )
   );
 
-  for (let i=0;i<layers;i++) {
+  for(let i=lowest;i<=highest;i++){
+    const y=g.baseY+g.cameraOffset-i*g.step;
 
-    const t = layers===1
-      ? 0
-      : i/(layers-1);
+    if(y<-g.tileHeight||y>H+g.tileHeight)continue;
 
-    const x =
-      g.startX+(g.tipX-g.startX)*t;
+    const wobble=Math.sin(i*2.399)*g.width*.055;
 
-    const y =
-      g.startY+(g.tipY-g.startY)*t;
-
-    const width =
-      g.baseWidth*(1-.76*t);
-
-    const img =
-      document.createElement("img");
-
-    img.src = "/shit.png";
-    img.alt = "";
-    img.className = "turd";
-
-    img.style.left = x+"px";
-    img.style.top = y+"px";
-    img.style.width = width+"px";
-
-    img.style.height =
-      Math.max(17,width*.57)+"px";
-
-    img.style.zIndex = i+1;
-
-    tower.appendChild(img);
+    drawTurd(
+      g.x+wobble,
+      y,
+      g.width,
+      g.tileHeight,
+      Math.sin(i*1.7)*.045
+    );
   }
 }
 
-function cancelLanding() {
+function drawDog(total,now){
+  const g=geometry(total);
 
-  if (landingTimer !== null) {
-    clearTimeout(landingTimer);
-    landingTimer = null;
-  }
+  const fade=1-clamp(
+    g.cameraOffset/(H*.8),0,1
+  );
 
-  if (flying) {
-    flying.remove();
-    flying = null;
-  }
+  if(fade<=0)return;
+
+  const size=Math.min(W*.36,220);
+
+  const reaction=flight
+    ?Math.sin(
+      clamp((now-flight.start)/550,0,1)*Math.PI
+    )*8
+    :0;
+
+  masked(
+    assets.dog,
+    0,
+    H-size*.9+g.cameraOffset+reaction,
+    size,
+    size*.9,
+    fade
+  );
 }
 
-function animateNewTurd(total) {
+function frame(now){
+  requestAnimationFrame(frame);
 
-  cancelLanding();
+  if(!W||!H||document.hidden)return;
 
-  const scene = $("scene");
-  const g = towerGeometry(total);
+  const dt=lastFrame
+    ?Math.min(50,now-lastFrame)
+    :16;
 
-  const reduced = matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  lastFrame=now;
 
-  if (reduced) {
-    drawTower(total);
+  if(reduced){
+    shown=target;
+  }else if(!flight){
+    shown=mix(
+      shown,target,
+      1-Math.exp(-dt/170)
+    );
+
+    if(Math.abs(target-shown)<.005){
+      shown=target;
+    }
+  }
+
+  const feet=Math.min(
+    shown*1000,GOAL
+  );
+
+  ctx.clearRect(0,0,W,H);
+
+  drawBackground(feet);
+
+  ctx.save();
+
+  if(now<impact&&!reduced){
+    const strength=(impact-now)/160;
+    ctx.translate(
+      Math.sin(now*.12)*2*strength,
+      Math.cos(now*.14)*2*strength
+    );
+  }
+
+  drawTower(shown);
+  drawDog(shown,now);
+
+  if(flight){
+    const p=clamp(
+      (now-flight.start)/550,0,1
+    );
+
+    const g=geometry(shown);
+
+    const landingY=shown>0
+      ?g.tipY-g.step
+      :g.baseY;
+
+    const y=mix(
+      -g.tileHeight,
+      landingY,
+      p*p
+    );
+
+    drawTurd(
+      g.x,
+      y,
+      g.width,
+      g.tileHeight,
+      (1-p)*.22
+    );
+
+    if(p>=1){
+      shown=Math.min(
+        target,
+        Math.max(shown+1,flight.total)
+      );
+
+      flight=null;
+      impact=now+160;
+    }
+  }
+
+  ctx.restore();
+}
+
+requestAnimationFrame(frame);
+
+function animateContribution(total){
+  target=total;
+
+  if(reduced){
+    shown=total;
     return;
   }
 
-  const width = Math.max(
-    36,
-    g.baseWidth*.40
-  );
-
-  const height = width*.57;
-
-  const img =
-    document.createElement("img");
-
-  img.src = "/shit.png";
-  img.alt = "";
-  img.className = "flyingTurd";
-
-  img.style.width = width+"px";
-  img.style.height = height+"px";
-
-  const endX = g.tipX-width/2;
-  const endY = g.tipY-height/2;
-
-  img.style.left = endX+"px";
-  img.style.top = endY+"px";
-
-  scene.appendChild(img);
-  flying = img;
-
-  img.animate([
-    {
-      transform:"translateY(-100px) rotate(-20deg)",
-      opacity:0
-    },
-    {
-      transform:"translateY(-65px) rotate(-10deg)",
-      opacity:1,
-      offset:.20
-    },
-    {
-      transform:"translateY(0px) scale(1.12,.86)",
-      opacity:1,
-      offset:.82
-    },
-    {
-      transform:"translateY(0px) scale(1)",
-      opacity:1
-    }
-  ],{
-    duration:550,
-    easing:"cubic-bezier(.25,.65,.4,1)",
-    fill:"forwards"
-  });
-
-  landingTimer = setTimeout(()=>{
-
-    img.remove();
-
-    if (flying===img) {
-      flying=null;
-    }
-
-    landingTimer=null;
-
-    drawTower(
-      current?.total_turds ?? total
+  if(flight){
+    shown=Math.min(
+      target,
+      Math.max(shown+1,flight.total)
     );
+  }
 
-    const tower=$("tower");
-
-    tower.classList.remove("towerPulse");
-
-    void tower.offsetWidth;
-
-    tower.classList.add("towerPulse");
-
-  },550);
+  flight={
+    start:performance.now(),
+    total
+  };
 }
 
-function render(data,animate=false) {
+function render(data,animate=false){
+  if(!Number.isFinite(data.total_turds)||
+     !Number.isFinite(data.height_feet)||
+     !Number.isFinite(data.progress)){
+    throw new Error("Invalid progress");
+  }
 
-  if (
-    current &&
-    data.total_turds<current.total_turds
-  ) return;
+  if(current&&data.total_turds<current.total_turds){
+    return;
+  }
 
-  const changed = !current ||
-    current.total_turds!==data.total_turds;
+  const first=!current;
 
   current=data;
+  target=data.total_turds;
 
-  $("total").textContent =
-    fmt(data.total_turds);
+  if(first){
+    shown=target;
+  }else if(animate){
+    animateContribution(target);
+  }
 
-  $("height").textContent =
+  $("total").textContent=fmt(data.total_turds);
+
+  $("height").textContent=
     heightText(data.height_feet);
 
-  $("remaining").textContent =
+  $("remaining").textContent=
     decimal(data.remaining_miles)+" MI";
 
-  $("percent").textContent =
+  $("percent").textContent=
     data.progress.toFixed(5)
       .replace(/0+$/,"")
       .replace(/\.$/,"")+"%";
 
-  $("progressFill").style.width =
-    data.progress+"%";
+  $("progressFill").style.width=
+    clamp(data.progress,0,100)+"%";
 
-  $("altitude").textContent =
+  $("altitude").textContent=
     "ALTITUDE: "+heightText(data.height_feet);
 
-  $("milestones").innerHTML =
-    milestones.map(([name,feet,display])=>{
+  $("stage").textContent=
+    getStage(data.height_feet);
 
-      const reached =
-        data.height_feet>=feet;
+  $("milestones").innerHTML=
+    milestones.map(([name,feet,display])=>{
+      const reached=data.height_feet>=feet;
 
       return `
         <div class="milestone ${reached?"reached":""}">
@@ -860,94 +846,53 @@ function render(data,animate=false) {
           <small>${display}</small>
         </div>
       `;
-
     }).join("");
 
-  const next = milestones.find(
+  const next=milestones.find(
     m=>data.height_feet<m[1]
   );
 
-  $("next").textContent = next
-    ? "NEXT: "+next[0]+" — "+
+  $("next").textContent=next
+    ?"NEXT: "+next[0]+" — "+
       heightText(next[1]-data.height_feet)+
       " TO GO"
-    : "MISSION COMPLETE";
+    :"MISSION COMPLETE";
 
-  if (animate) {
-
-    animateNewTurd(data.total_turds);
-
-  } else if (
-    changed &&
-    landingTimer===null
-  ) {
-
-    drawTower(data.total_turds);
-  }
-
-  if (data.complete) {
-    $("message").textContent =
+  if(data.complete){
+    $("message").textContent=
       "WE SHIT TO THE MOON!";
   }
 
   updateButton();
 }
 
-function updateButton() {
+function updateButton(){
+  const remaining=lockedUntil-Date.now();
 
-  const remaining =
-    lockedUntil-Date.now();
+  $("add").disabled=
+    !current||busy||
+    remaining>0||current.complete;
 
-  $("add").disabled =
-    !current ||
-    busy ||
-    remaining>0 ||
-    current.complete;
-
-  $("add").textContent =
-    current?.complete
-      ? "MOON REACHED!"
-      : busy
-        ? "ADDING SHIT..."
-        : remaining>0
-          ? "WAIT "+Math.ceil(remaining/1000)+"S"
-          : "ADD SHIT";
+  $("add").textContent=
+    current?.complete?"MOON REACHED!":
+    busy?"ADDING SHIT...":
+    remaining>0
+      ?"WAIT "+Math.ceil(remaining/1000)+"S"
+      :"ADD SHIT";
 }
 
-function celebrate(text,milestone=false) {
-
+function celebrate(text,long=false){
   const el=$("celebration");
-
   el.textContent=text;
-
-  el.classList.remove(
-    "show","milestoneShow"
-  );
-
+  el.classList.remove("show","long");
   void el.offsetWidth;
-
-  el.classList.add(
-    milestone?"milestoneShow":"show"
-  );
+  el.classList.add(long?"long":"show");
 }
 
-function react() {
+function playSound(){
+  if(!audio)return;
 
-  $("dog").classList.remove("react");
-  $("scene").classList.remove("shake");
-
-  void $("scene").offsetWidth;
-
-  $("dog").classList.add("react");
-  $("scene").classList.add("shake");
-}
-
-function playSound() {
-
-  if (!audio) return;
-
-  try {
-
+  try{
     const duration=.38;
 
     const length=Math.floor(
@@ -963,13 +908,10 @@ function playSound() {
     let phase=0;
 
     for(let i=0;i<length;i++){
-
       const t=i/audio.sampleRate;
       const p=t/duration;
 
-      const frequency=115-75*p;
-
-      phase+=frequency*2*Math.PI/
+      phase+=(115-75*p)*2*Math.PI/
         audio.sampleRate;
 
       const envelope=
@@ -991,106 +933,78 @@ function playSound() {
     const gain=audio.createGain();
 
     source.buffer=buffer;
-
     filter.type="lowpass";
     filter.frequency.value=550;
-
     gain.gain.value=.65;
 
     source.connect(filter);
     filter.connect(gain);
     gain.connect(audio.destination);
-
     source.start();
 
-  } catch {}
+  }catch{}
 }
 
-async function refresh() {
-
-  if (
-    busy ||
-    refreshing ||
-    document.hidden
-  ) return;
+async function refresh(){
+  if(busy||refreshing||document.hidden)return;
 
   refreshing=true;
 
-  try {
+  try{
+    const response=await fetch("/api/status",{
+      cache:"no-store"
+    });
 
-    const response=await fetch(
-      "/api/status",
-      {cache:"no-store"}
-    );
-
-    if(!response.ok) throw new Error();
+    if(!response.ok)throw new Error();
 
     const data=await response.json();
-
     const first=!current;
 
     render(data,false);
 
     if(first&&!data.complete){
-
-      $("message").textContent =
+      $("message").textContent=
         "READY TO ADD SHIT";
     }
 
-  } catch {
-
-    $("message").textContent =
+  }catch{
+    $("message").textContent=
       "MISSION CONTROL OFFLINE — RETRYING";
-
-  } finally {
-
+  }finally{
     refreshing=false;
   }
 }
 
 $("add").addEventListener("click",async()=>{
-
-  if (
-    busy ||
-    !current ||
-    current.complete ||
+  if(
+    busy||!current||current.complete||
     Date.now()<lockedUntil
-  ) return;
+  )return;
 
-  try {
-
-    const Audio=window.AudioContext ||
+  try{
+    const Audio=window.AudioContext||
       window.webkitAudioContext;
 
     if(Audio){
-
       audio ||= new Audio();
-
       audio.resume().catch(()=>{});
     }
-
-  } catch {}
+  }catch{}
 
   busy=true;
-
   updateButton();
 
-  try {
+  try{
+    const previousHeight=current.height_feet;
 
-    const previousHeight =
-      current.height_feet;
-
-    const response=await fetch(
-      "/api/tap",
-      {
-        method:"POST",
-        cache:"no-store"
-      }
-    );
+    const response=await fetch("/api/tap",{
+      method:"POST",
+      cache:"no-store"
+    });
 
     const data=await response.json();
 
-    if(data.error) throw new Error(data.error);
+    if(data.error)throw new Error(data.error);
 
     if(!response.ok&&response.status!==429){
       throw new Error();
@@ -1102,87 +1016,54 @@ $("add").addEventListener("click",async()=>{
     render(data,data.accepted);
 
     if(data.accepted){
-
       playSound();
-      react();
 
-      $("message").textContent =
+      $("message").textContent=
         "+1 TURD — 1,000 FT CLOSER!";
 
       const unlocked=milestones.filter(
-        m=>previousHeight<m[1] &&
-          data.height_feet>=m[1]
+        m=>previousHeight<m[1]&&
+        data.height_feet>=m[1]
       );
 
       if(data.complete){
-
-        celebrate(
-          "WE SHIT TO THE MOON!",
-          true
-        );
-
-        $("message").textContent =
-          "MISSION COMPLETE!";
-
+        celebrate("WE SHIT TO THE MOON!",true);
+        $("message").textContent="MISSION COMPLETE!";
       }else if(unlocked.length){
-
         celebrate(
           unlocked[unlocked.length-1][0]+
-          " REACHED!",
-          true
+          " REACHED!",true
         );
-
       }else{
-
         celebrate("+1 TURD");
       }
 
     }else{
-
-      $("message").textContent =
-        data.message;
+      $("message").textContent=
+        data.message||"WAIT FOR THE NEXT SHIT!";
     }
 
   }catch{
-
-    $("message").textContent =
+    $("message").textContent=
       "CONNECTION ERROR — TRY AGAIN";
-
   }finally{
-
     busy=false;
-
     updateButton();
   }
 });
 
-$("share").href =
+$("share").href=
   "https://twitter.com/intent/tweet?text="+
   encodeURIComponent(
     "We're building a pile of dog shit all the way to the moon. Add your shit. $DSMC"
   )+
   "&url="+
-  encodeURIComponent(
-    location.origin+"/share"
-  );
-
-function redraw(){
-
-  cancelLanding();
-
-  if(current){
-    drawTower(current.total_turds);
-  }
-}
-
-window.addEventListener("resize",redraw);
-
-$("moon").addEventListener("load",redraw);
+  encodeURIComponent(location.origin+"/share");
 
 document.addEventListener(
   "visibilitychange",
   ()=>{
-    if(!document.hidden) refresh();
+    if(!document.hidden)refresh();
   }
 );
 
@@ -1191,8 +1072,5 @@ setInterval(refresh,5000);
 
 refresh();
 </script>
-
 </body>
 </html>
-
-
