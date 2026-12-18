@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050509">
 <title>SHIT TO THE MOON | $DSMC</title>
-
 <style>
 :root {
   --lime: #baff00;
@@ -47,7 +46,7 @@ h1 {
   margin: 0;
   font-family: Impact, 'Arial Black', sans-serif;
   font-style: italic;
-  font-size: clamp(32px, 6vw, 76px);
+  font-size: clamp(32px,6vw,76px);
   letter-spacing: -1px;
   line-height: 1;
   color: var(--silver);
@@ -74,7 +73,7 @@ main {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 5px;
 }
 
@@ -94,7 +93,7 @@ main {
 }
 
 .value {
-  font-size: clamp(12px, 2.7vw, 26px);
+  font-size: clamp(12px,2.7vw,26px);
   font-weight: bold;
   color: var(--lime);
   margin-top: 6px;
@@ -130,7 +129,7 @@ main {
 
 .scene {
   position: relative;
-  height: clamp(290px, 48vh, 570px);
+  height: clamp(290px,48vh,570px);
   overflow: hidden;
   isolation: isolate;
   background: url('/space.png') center/cover;
@@ -181,10 +180,10 @@ main {
 
 @keyframes dogReact {
   25% {
-    transform: translateY(5px) scaleY(.90);
+    transform: translateY(6px) scaleY(.86);
   }
   55% {
-    transform: translateY(-5px) rotate(-2deg);
+    transform: translateY(-5px) rotate(-3deg);
   }
   100% {
     transform: none;
@@ -201,38 +200,46 @@ main {
 .turd {
   position: absolute;
   object-fit: fill;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%,-50%);
   filter: drop-shadow(0 3px 2px #0008);
   -webkit-mask-image: radial-gradient(
     ellipse,
-    black 55%,
-    transparent 76%
+    black 65%,
+    transparent 82%
   );
   mask-image: radial-gradient(
     ellipse,
-    black 55%,
-    transparent 76%
+    black 65%,
+    transparent 82%
   );
 }
 
-.falling {
-  animation: land .55s cubic-bezier(.3,.7,.5,1);
+.flyingTurd {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  object-fit: fill;
+  filter: drop-shadow(0 3px 3px black);
+  -webkit-mask-image: radial-gradient(
+    ellipse,
+    black 65%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse,
+    black 65%,
+    transparent 82%
+  );
 }
 
-@keyframes land {
-  0% {
-    transform: translate(-50%, -230%) scale(.8);
-    opacity: 0;
-  }
-  35% {
-    opacity: 1;
-  }
-  80% {
-    transform: translate(-50%, -45%) scale(1.12,.85);
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-  }
+.towerPulse {
+  animation: towerPulse .35s ease;
+  transform-origin: 47% 88%;
+}
+
+@keyframes towerPulse {
+  40% { transform: scaleY(1.045); }
+  100% { transform: scaleY(1); }
 }
 
 .live {
@@ -274,22 +281,26 @@ main {
 
 #celebration {
   position: absolute;
-  top: 30%;
+  top: 28%;
   left: 3%;
   width: 94%;
-  z-index: 8;
+  z-index: 10;
   text-align: center;
   color: var(--lime);
   font-family: Impact, 'Arial Black', sans-serif;
   font-style: italic;
-  font-size: clamp(26px, 6vw, 55px);
+  font-size: clamp(25px,6vw,55px);
   text-shadow: 3px 3px 0 black;
   opacity: 0;
   pointer-events: none;
 }
 
 #celebration.show {
-  animation: celebrate 2s ease;
+  animation: celebrate .9s ease;
+}
+
+#celebration.milestoneShow {
+  animation: celebrate 2.5s ease;
 }
 
 @keyframes celebrate {
@@ -304,7 +315,7 @@ main {
 }
 
 .scene.shake {
-  animation: shake .3s;
+  animation: shake .25s;
 }
 
 @keyframes shake {
@@ -327,7 +338,7 @@ main {
   color: var(--lime);
   font-family: Impact, 'Arial Black', sans-serif;
   font-style: italic;
-  font-size: clamp(32px, 6vw, 48px);
+  font-size: clamp(32px,6vw,48px);
   box-shadow: 0 0 15px #baff0055;
   cursor: pointer;
   touch-action: manipulation;
@@ -413,7 +424,7 @@ footer a {
   text-decoration: none;
 }
 
-@media (max-width: 600px) {
+@media(max-width:600px) {
   .stats {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
@@ -428,7 +439,7 @@ footer a {
   }
 
   .scene {
-    height: clamp(270px, 40vh, 400px);
+    height: clamp(270px,40vh,400px);
   }
 
   .moon {
@@ -440,7 +451,7 @@ footer a {
   }
 }
 
-@media (orientation: landscape) and (max-height: 550px) {
+@media(orientation:landscape) and (max-height:550px) {
   .scene {
     height: 280px;
   }
@@ -450,7 +461,7 @@ footer a {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion:reduce) {
   *, *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
@@ -488,7 +499,7 @@ footer a {
     </div>
 
     <div class="stat">
-      <div class="label">MISSION COMPLETE</div>
+      <div class="label">MISSION PROGRESS</div>
       <div class="value" id="percent">0%</div>
     </div>
 
@@ -503,11 +514,13 @@ footer a {
 
     <img class="earth" src="/earth.png" alt="">
 
-    <img class="moon" id="moon" src="/moon.png" alt="Moon">
+    <img class="moon" id="moon"
+         src="/moon.png" alt="Moon">
 
     <div id="tower"></div>
 
-    <img class="dog" id="dog" src="/dog.png" alt="Shiba Inu">
+    <img class="dog" id="dog"
+         src="/dog.png" alt="Shiba Inu">
 
     <div class="live">
       <span class="dot"></span>
@@ -548,32 +561,37 @@ footer a {
 
 <script>
 const GOAL = 238855 * 5280;
+const MAX_TURDS = Math.ceil(GOAL / 1000);
 
 const milestones = [
-  ["BACKYARD", 10, "10 FT"],
-  ["HOUSE", 30, "30 FT"],
-  ["SKYSCRAPER", 1500, "1,500 FT"],
-  ["CLOUDS", 10000, "10,000 FT"],
-  ["AIRPLANES", 35000, "35,000 FT"],
-  ["STRATOSPHERE", 160000, "160,000 FT"],
-  ["ISS", 254 * 5280, "254 MI"],
-  ["HALFWAY", GOAL / 2, "119,428 MI"],
-  ["THE MOON", GOAL, "238,855 MI"]
+  ["BACKYARD",10,"10 FT"],
+  ["HOUSE",30,"30 FT"],
+  ["SKYSCRAPER",1500,"1,500 FT"],
+  ["CLOUDS",10000,"10,000 FT"],
+  ["AIRPLANES",35000,"35,000 FT"],
+  ["STRATOSPHERE",160000,"160,000 FT"],
+  ["ISS",254 * 5280,"254 MI"],
+  ["HALFWAY",GOAL / 2,"119,428 MI"],
+  ["THE MOON",GOAL,"238,855 MI"]
 ];
 
 const $ = id => document.getElementById(id);
 
-const fmt = n => Math.round(n).toLocaleString("en-US");
+const fmt = n =>
+  Math.round(n).toLocaleString("en-US");
 
-const decimal = n => n.toLocaleString("en-US", {
-  maximumFractionDigits: 2
-});
+const decimal = n =>
+  n.toLocaleString("en-US",{
+    maximumFractionDigits:2
+  });
 
 let current = null;
 let busy = false;
 let refreshing = false;
 let lockedUntil = 0;
 let audio = null;
+let landingTimer = null;
+let flying = null;
 
 const preload = new Image();
 preload.src = "/shit.png";
@@ -584,17 +602,13 @@ function heightText(feet) {
     : decimal(feet / 5280) + " MI";
 }
 
-function drawTower(total, progress, animate = false) {
-  const tower = $("tower");
-  tower.replaceChildren();
-
-  if (total <= 0) return;
+function towerGeometry(total) {
 
   const scene = $("scene");
+  const moon = $("moon");
+
   const w = scene.clientWidth;
   const h = scene.clientHeight;
-
-  const moon = $("moon");
 
   const startX = w * .47;
   const startY = h * .88;
@@ -605,123 +619,270 @@ function drawTower(total, progress, animate = false) {
   const targetY =
     moon.offsetTop + moon.offsetHeight * .85;
 
-  const p = Math.max(0, Math.min(1, progress / 100));
-
-  const visual = Math.min(
-    1,
-    .13 + .87 * Math.pow(p, .28)
+  const ratio = Math.min(1,
+    Math.max(0,total / MAX_TURDS)
   );
+
+  const earlyGrowth =
+    1 - Math.exp(-total / 85);
+
+  const longGrowth =
+    Math.pow(ratio,.42);
+
+  const visual = total <= 0 ? 0 :
+    Math.min(1,
+      .10 +
+      .33 * earlyGrowth +
+      .57 * longGrowth
+    );
+
+  const tipX =
+    startX + (targetX-startX)*visual;
+
+  const tipY =
+    startY + (targetY-startY)*visual;
+
+  const baseWidth = Math.min(
+    w * .43,
+    Math.max(75,w * (.27 + visual*.16))
+  );
+
+  return {
+    startX,
+    startY,
+    tipX,
+    tipY,
+    baseWidth,
+    visual
+  };
+}
+
+function drawTower(total) {
+
+  const tower = $("tower");
+
+  tower.replaceChildren();
+
+  if (total <= 0) return;
+
+  const g = towerGeometry(total);
 
   const layers = Math.min(
     total,
-    40,
-    Math.max(1, Math.ceil(visual * 40))
+    60,
+    Math.max(
+      1,
+      Math.ceil(g.visual * 48)
+    )
   );
 
-  const baseWidth = Math.min(
-    w * .39,
-    Math.max(68, w * (.24 + visual * .15))
-  );
+  for (let i=0;i<layers;i++) {
 
-  const tipX =
-    startX + (targetX - startX) * visual;
-
-  const tipY =
-    startY + (targetY - startY) * visual;
-
-  for (let i = 0; i < layers; i++) {
-    const t = layers === 1
+    const t = layers===1
       ? 0
-      : i / (layers - 1);
+      : i/(layers-1);
 
-    const x = startX + (tipX - startX) * t;
-    const y = startY + (tipY - startY) * t;
+    const x =
+      g.startX+(g.tipX-g.startX)*t;
 
-    const width = baseWidth * (1 - .78 * t);
+    const y =
+      g.startY+(g.tipY-g.startY)*t;
 
-    const height = Math.max(
-      14,
-      width * .54
-    );
+    const width =
+      g.baseWidth*(1-.76*t);
 
-    const img = document.createElement("img");
+    const img =
+      document.createElement("img");
 
     img.src = "/shit.png";
     img.alt = "";
     img.className = "turd";
 
-    img.style.left = x + "px";
-    img.style.top = y + "px";
-    img.style.width = width + "px";
-    img.style.height = height + "px";
-    img.style.zIndex = i + 1;
+    img.style.left = x+"px";
+    img.style.top = y+"px";
+    img.style.width = width+"px";
 
-    if (animate && i === layers - 1) {
-      img.classList.add("falling");
-    }
+    img.style.height =
+      Math.max(17,width*.57)+"px";
+
+    img.style.zIndex = i+1;
 
     tower.appendChild(img);
   }
 }
 
-function render(data, animate = false) {
+function cancelLanding() {
+
+  if (landingTimer !== null) {
+    clearTimeout(landingTimer);
+    landingTimer = null;
+  }
+
+  if (flying) {
+    flying.remove();
+    flying = null;
+  }
+}
+
+function animateNewTurd(total) {
+
+  cancelLanding();
+
+  const scene = $("scene");
+  const g = towerGeometry(total);
+
+  const reduced = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduced) {
+    drawTower(total);
+    return;
+  }
+
+  const width = Math.max(
+    36,
+    g.baseWidth*.40
+  );
+
+  const height = width*.57;
+
+  const img =
+    document.createElement("img");
+
+  img.src = "/shit.png";
+  img.alt = "";
+  img.className = "flyingTurd";
+
+  img.style.width = width+"px";
+  img.style.height = height+"px";
+
+  const endX = g.tipX-width/2;
+  const endY = g.tipY-height/2;
+
+  img.style.left = endX+"px";
+  img.style.top = endY+"px";
+
+  scene.appendChild(img);
+  flying = img;
+
+  img.animate([
+    {
+      transform:"translateY(-100px) rotate(-20deg)",
+      opacity:0
+    },
+    {
+      transform:"translateY(-65px) rotate(-10deg)",
+      opacity:1,
+      offset:.20
+    },
+    {
+      transform:"translateY(0px) scale(1.12,.86)",
+      opacity:1,
+      offset:.82
+    },
+    {
+      transform:"translateY(0px) scale(1)",
+      opacity:1
+    }
+  ],{
+    duration:550,
+    easing:"cubic-bezier(.25,.65,.4,1)",
+    fill:"forwards"
+  });
+
+  landingTimer = setTimeout(()=>{
+
+    img.remove();
+
+    if (flying===img) {
+      flying=null;
+    }
+
+    landingTimer=null;
+
+    drawTower(
+      current?.total_turds ?? total
+    );
+
+    const tower=$("tower");
+
+    tower.classList.remove("towerPulse");
+
+    void tower.offsetWidth;
+
+    tower.classList.add("towerPulse");
+
+  },550);
+}
+
+function render(data,animate=false) {
+
   if (
     current &&
-    data.total_turds < current.total_turds
+    data.total_turds<current.total_turds
   ) return;
 
   const changed = !current ||
-    current.total_turds !== data.total_turds;
+    current.total_turds!==data.total_turds;
 
-  current = data;
+  current=data;
 
-  $("total").textContent = fmt(data.total_turds);
+  $("total").textContent =
+    fmt(data.total_turds);
 
   $("height").textContent =
     heightText(data.height_feet);
 
   $("remaining").textContent =
-    decimal(data.remaining_miles) + " MI";
+    decimal(data.remaining_miles)+" MI";
 
   $("percent").textContent =
     data.progress.toFixed(5)
-      .replace(/0+$/, "")
-      .replace(/\.$/, "") + "%";
+      .replace(/0+$/,"")
+      .replace(/\.$/,"")+"%";
 
   $("progressFill").style.width =
-    data.progress + "%";
+    data.progress+"%";
 
   $("altitude").textContent =
-    "ALTITUDE: " + heightText(data.height_feet);
+    "ALTITUDE: "+heightText(data.height_feet);
 
   $("milestones").innerHTML =
-    milestones.map(([name, feet, display]) => {
-      const reached = data.height_feet >= feet;
+    milestones.map(([name,feet,display])=>{
+
+      const reached =
+        data.height_feet>=feet;
 
       return `
-        <div class="milestone ${reached ? "reached" : ""}">
-          ${reached ? "✓ " : ""}${name}
+        <div class="milestone ${reached?"reached":""}">
+          ${reached?"✓ ":""}${name}
           <small>${display}</small>
         </div>
       `;
+
     }).join("");
 
   const next = milestones.find(
-    m => data.height_feet < m[1]
+    m=>data.height_feet<m[1]
   );
 
   $("next").textContent = next
-    ? "NEXT: " + next[0] + " — " +
-      heightText(next[1] - data.height_feet) +
+    ? "NEXT: "+next[0]+" — "+
+      heightText(next[1]-data.height_feet)+
       " TO GO"
     : "MISSION COMPLETE";
 
-  if (changed || animate) {
-    drawTower(
-      data.total_turds,
-      data.progress,
-      animate
-    );
+  if (animate) {
+
+    animateNewTurd(data.total_turds);
+
+  } else if (
+    changed &&
+    landingTimer===null
+  ) {
+
+    drawTower(data.total_turds);
   }
 
   if (data.complete) {
@@ -733,34 +894,45 @@ function render(data, animate = false) {
 }
 
 function updateButton() {
-  const remaining = lockedUntil - Date.now();
+
+  const remaining =
+    lockedUntil-Date.now();
 
   $("add").disabled =
     !current ||
     busy ||
-    remaining > 0 ||
+    remaining>0 ||
     current.complete;
 
   $("add").textContent =
-    current?.complete ? "MOON REACHED!" :
-    busy ? "ADDING SHIT..." :
-    remaining > 0
-      ? "WAIT " + Math.ceil(remaining / 1000) + "S"
-      : "ADD SHIT";
+    current?.complete
+      ? "MOON REACHED!"
+      : busy
+        ? "ADDING SHIT..."
+        : remaining>0
+          ? "WAIT "+Math.ceil(remaining/1000)+"S"
+          : "ADD SHIT";
 }
 
-function celebrate(text) {
-  const el = $("celebration");
+function celebrate(text,milestone=false) {
 
-  el.textContent = text;
-  el.classList.remove("show");
+  const el=$("celebration");
+
+  el.textContent=text;
+
+  el.classList.remove(
+    "show","milestoneShow"
+  );
 
   void el.offsetWidth;
 
-  el.classList.add("show");
+  el.classList.add(
+    milestone?"milestoneShow":"show"
+  );
 }
 
 function react() {
+
   $("dog").classList.remove("react");
   $("scene").classList.remove("shake");
 
@@ -771,116 +943,165 @@ function react() {
 }
 
 function playSound() {
+
   if (!audio) return;
 
   try {
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    const now = audio.currentTime;
 
-    osc.type = "sawtooth";
+    const duration=.38;
 
-    osc.frequency.setValueAtTime(110, now);
-
-    osc.frequency.exponentialRampToValueAtTime(
-      32, now + .32
+    const length=Math.floor(
+      audio.sampleRate*duration
     );
 
-    gain.gain.setValueAtTime(.14, now);
-
-    gain.gain.exponentialRampToValueAtTime(
-      .001, now + .4
+    const buffer=audio.createBuffer(
+      1,length,audio.sampleRate
     );
 
-    osc.connect(gain);
+    const samples=buffer.getChannelData(0);
+
+    let phase=0;
+
+    for(let i=0;i<length;i++){
+
+      const t=i/audio.sampleRate;
+      const p=t/duration;
+
+      const frequency=115-75*p;
+
+      phase+=frequency*2*Math.PI/
+        audio.sampleRate;
+
+      const envelope=
+        Math.min(1,t/.025)*
+        Math.pow(1-p,1.6);
+
+      const flutter=
+        .65+.35*Math.sin(t*105);
+
+      samples[i]=(
+        Math.sin(phase)*.55+
+        Math.sin(phase*2)*.20+
+        (Math.random()*2-1)*.25
+      )*envelope*flutter;
+    }
+
+    const source=audio.createBufferSource();
+    const filter=audio.createBiquadFilter();
+    const gain=audio.createGain();
+
+    source.buffer=buffer;
+
+    filter.type="lowpass";
+    filter.frequency.value=550;
+
+    gain.gain.value=.65;
+
+    source.connect(filter);
+    filter.connect(gain);
     gain.connect(audio.destination);
 
-    osc.start(now);
-    osc.stop(now + .4);
+    source.start();
 
   } catch {}
 }
 
 async function refresh() {
-  if (busy || refreshing || document.hidden) return;
 
-  refreshing = true;
+  if (
+    busy ||
+    refreshing ||
+    document.hidden
+  ) return;
+
+  refreshing=true;
 
   try {
-    const response = await fetch("/api/status", {
-      cache: "no-store"
-    });
 
-    if (!response.ok) throw new Error();
+    const response=await fetch(
+      "/api/status",
+      {cache:"no-store"}
+    );
 
-    const data = await response.json();
+    if(!response.ok) throw new Error();
 
-    const first = !current;
+    const data=await response.json();
 
-    const increased = current &&
-      data.total_turds > current.total_turds;
+    const first=!current;
 
-    render(data, !!increased);
+    render(data,false);
 
-    if (first && !data.complete) {
+    if(first&&!data.complete){
+
       $("message").textContent =
         "READY TO ADD SHIT";
     }
 
   } catch {
+
     $("message").textContent =
       "MISSION CONTROL OFFLINE — RETRYING";
 
   } finally {
-    refreshing = false;
+
+    refreshing=false;
   }
 }
 
-$("add").addEventListener("click", async () => {
+$("add").addEventListener("click",async()=>{
 
   if (
     busy ||
     !current ||
     current.complete ||
-    Date.now() < lockedUntil
+    Date.now()<lockedUntil
   ) return;
 
   try {
-    const Audio = window.AudioContext ||
+
+    const Audio=window.AudioContext ||
       window.webkitAudioContext;
 
-    if (Audio) {
+    if(Audio){
+
       audio ||= new Audio();
-      audio.resume().catch(() => {});
+
+      audio.resume().catch(()=>{});
     }
+
   } catch {}
 
-  busy = true;
+  busy=true;
 
   updateButton();
 
   try {
-    const previousHeight = current.height_feet;
 
-    const response = await fetch("/api/tap", {
-      method: "POST",
-      cache: "no-store"
-    });
+    const previousHeight =
+      current.height_feet;
 
-    const data = await response.json();
+    const response=await fetch(
+      "/api/tap",
+      {
+        method:"POST",
+        cache:"no-store"
+      }
+    );
 
-    if (data.error) throw new Error(data.error);
+    const data=await response.json();
 
-    if (!response.ok && response.status !== 429) {
+    if(data.error) throw new Error(data.error);
+
+    if(!response.ok&&response.status!==429){
       throw new Error();
     }
 
-    lockedUntil = Date.now() +
-      (data.cooldown_ms || 3000);
+    lockedUntil=Date.now()+
+      (data.cooldown_ms||1000);
 
-    render(data, data.accepted);
+    render(data,data.accepted);
 
-    if (data.accepted) {
+    if(data.accepted){
 
       playSound();
       react();
@@ -888,78 +1109,90 @@ $("add").addEventListener("click", async () => {
       $("message").textContent =
         "+1 TURD — 1,000 FT CLOSER!";
 
-      const unlocked = milestones.filter(
-        m => previousHeight < m[1] &&
-          data.height_feet >= m[1]
+      const unlocked=milestones.filter(
+        m=>previousHeight<m[1] &&
+          data.height_feet>=m[1]
       );
 
-      if (data.complete) {
+      if(data.complete){
 
-        celebrate("WE SHIT TO THE MOON!");
+        celebrate(
+          "WE SHIT TO THE MOON!",
+          true
+        );
 
         $("message").textContent =
           "MISSION COMPLETE!";
 
-      } else {
+      }else if(unlocked.length){
 
         celebrate(
-          unlocked.length
-            ? unlocked[unlocked.length - 1][0] +
-              " REACHED!"
-            : "+1 TURD"
+          unlocked[unlocked.length-1][0]+
+          " REACHED!",
+          true
         );
+
+      }else{
+
+        celebrate("+1 TURD");
       }
 
-    } else {
-      $("message").textContent = data.message;
+    }else{
+
+      $("message").textContent =
+        data.message;
     }
 
-  } catch {
+  }catch{
+
     $("message").textContent =
       "CONNECTION ERROR — TRY AGAIN";
 
-  } finally {
-    busy = false;
+  }finally{
+
+    busy=false;
+
     updateButton();
   }
 });
 
 $("share").href =
-  "https://twitter.com/intent/tweet?text=" +
+  "https://twitter.com/intent/tweet?text="+
   encodeURIComponent(
     "We're building a pile of dog shit all the way to the moon. Add your shit. $DSMC"
-  ) +
-  "&url=" +
-  encodeURIComponent(location.origin + "/share");
+  )+
+  "&url="+
+  encodeURIComponent(
+    location.origin+"/share"
+  );
 
-window.addEventListener("resize", () => {
-  if (current) {
-    drawTower(
-      current.total_turds,
-      current.progress
-    );
+function redraw(){
+
+  cancelLanding();
+
+  if(current){
+    drawTower(current.total_turds);
   }
-});
+}
 
-$("moon").addEventListener("load", () => {
-  if (current) {
-    drawTower(
-      current.total_turds,
-      current.progress
-    );
+window.addEventListener("resize",redraw);
+
+$("moon").addEventListener("load",redraw);
+
+document.addEventListener(
+  "visibilitychange",
+  ()=>{
+    if(!document.hidden) refresh();
   }
-});
+);
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) refresh();
-});
-
-setInterval(updateButton, 200);
-setInterval(refresh, 5000);
+setInterval(updateButton,100);
+setInterval(refresh,5000);
 
 refresh();
 </script>
 
 </body>
 </html>
+
 
